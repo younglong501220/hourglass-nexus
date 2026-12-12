@@ -921,7 +921,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
             <span className="flex items-center gap-1.5">
               <Wand2 className="w-3.5 h-3.5 text-cyan-400" /> 戰況即時紀要 (Combat Chronicle)
             </span>
-            <span className="text-[10px] text-slate-400 font-mono">CHRONO-ATB</span>
+            <span className="text-[10px] text-slate-400 font-mono">NEXUS-ATB</span>
           </div>
 
           <div

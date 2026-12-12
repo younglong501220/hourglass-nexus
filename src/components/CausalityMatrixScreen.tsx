@@ -33,7 +33,7 @@ export const CausalityMatrixScreen: React.FC<CausalityMatrixScreenProps> = ({
               歷史分歧與跨時代漣漪網路
             </h2>
             <p className="text-xs text-slate-300 mt-1 max-w-2xl">
-              你在過去時代的微小抉擇（救下一顆種子、封印一件寶物），都將直接顛覆數百年乃至千萬年後的世界格局。
+              你在過去時代的微小抉擇（救下一顆種子、封印一件寶物），都將直接顛覆數百年乃至數萬年後的世界格局。
             </p>
           </div>
 

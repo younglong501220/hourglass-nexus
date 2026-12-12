@@ -119,8 +119,8 @@ export const EraMapScreen: React.FC<EraMapScreenProps> = ({
               <Sparkles className="w-4 h-4 text-emerald-400" />
               <span>
                 {causalityFlags['seed_planted']
-                  ? '【因果改寫生效】6500 萬年前埋下的種子已化為艾登綠洲！獲得神聖聖劍與倖存者崇敬！'
-                  : '【時間線現狀】荒無人煙的酸雨廢土。提示：前往 B.C. 6500萬年火山口播下種子可改寫未來！'}
+                  ? '【因果改寫生效】三萬年前埋下的種子已化為翠蔭綠洲！獲得神聖聖劍與倖存者崇敬！'
+                  : '【時間線現狀】荒無人煙的酸雨廢土。提示：前往砂曆前 30,000 年的火山口播下種子可改寫未來！'}
               </span>
             </div>
           </div>
@@ -129,7 +129,7 @@ export const EraMapScreen: React.FC<EraMapScreenProps> = ({
         {currentEra === 'AD_1000' && causalityFlags['royal_treasury_seal'] && (
           <div className="p-3 bg-amber-950/60 border-t border-amber-600/40 text-xs font-mono text-amber-200 flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-yellow-400" />
-            <span>【因果改寫生效】中世紀四百年的封印醞釀，千禧寶庫中已凝結出【虹色神聖護甲】！</span>
+            <span>【因果改寫生效】中世紀四百年的封印醞釀，百年祭寶庫中已凝結出【虹色神聖護甲】！</span>
           </div>
         )}
       </div>

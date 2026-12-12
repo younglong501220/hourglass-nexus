@@ -3,7 +3,7 @@ import { ComboTech } from '../types/game';
 export const COMBO_TECHS: ComboTech[] = [
   {
     id: 'fire_whirl',
-    name: '火焰旋風輪 (Fire Whirl)',
+    name: '灰燼旋風 (Cinder Cyclone)',
     type: 'dual',
     requiredCharacterIds: ['cross', 'lucca'],
     requiredSkillIds: ['cyclone', 'flametoss'],
@@ -11,7 +11,7 @@ export const COMBO_TECHS: ComboTech[] = [
     damageMultiplier: 2.8,
     element: 'fire',
     target: 'all',
-    description: '露卡將烈焰射入克羅斯的迴旋刀刃中，形成狂暴的火焰龍捲席捲全場！',
+    description: '薇洛將烈焰射入凱恩的迴旋刀刃中，形成狂暴的火焰龍捲席捲全場！',
     visualEffect: 'fire_vortex',
   },
   {
@@ -29,7 +29,7 @@ export const COMBO_TECHS: ComboTech[] = [
   },
   {
     id: 'ice_sword',
-    name: '冰晶十字斬 (Ice Sword)',
+    name: '霜紋斬 (Frostbrand)',
     type: 'dual',
     requiredCharacterIds: ['cross', 'marle'],
     requiredSkillIds: ['spincut', 'ice'],
@@ -37,12 +37,12 @@ export const COMBO_TECHS: ComboTech[] = [
     damageMultiplier: 3.6,
     element: 'water',
     target: 'single',
-    description: '瑪爾將極寒魔力附著於刀刃，克羅斯凌空飛斬將敵人徹底凍結為冰雕並粉碎！',
+    description: '瑟琳將極寒魔力附著於刀刃，凱恩凌空飛斬將敵人徹底凍結為冰雕並粉碎！',
     visualEffect: 'ice_blade',
   },
   {
     id: 'antipode_blast',
-    name: '冰炎雙重爆 (Antipode Blast)',
+    name: '冰炎雙重爆 (Twin Element Burst)',
     type: 'dual',
     requiredCharacterIds: ['lucca', 'marle'],
     requiredSkillIds: ['flametoss', 'ice'],
@@ -55,7 +55,7 @@ export const COMBO_TECHS: ComboTech[] = [
   },
   {
     id: 'rocket_roll',
-    name: '火箭迴旋衝擊 (Rocket Roll)',
+    name: '齒輪螺旋衝 (Gear Spiral)',
     type: 'dual',
     requiredCharacterIds: ['cross', 'robo'],
     requiredSkillIds: ['cyclone', 'laserspin'],
@@ -63,7 +63,7 @@ export const COMBO_TECHS: ComboTech[] = [
     damageMultiplier: 3.4,
     element: 'physical',
     target: 'all',
-    description: '羅波抓緊克羅斯全速引擎啟動高空迴旋，結合雷射與鋼刃化為人肉電鋸！',
+    description: '齒輪抓緊凱恩全速引擎啟動高空迴旋，結合稜鏡光與鋼刃化為旋轉的光輪！',
     visualEffect: 'rocket_rush',
   },
   {
@@ -76,12 +76,12 @@ export const COMBO_TECHS: ComboTech[] = [
     damageMultiplier: 4.0,
     element: 'physical',
     target: 'single',
-    description: '艾拉將克羅斯當作標槍奮力投出，伴隨野獸尖牙與刀光對目標展開瘋狂連擊！',
+    description: '烈娜與凱恩左右夾擊，伴隨野獸尖牙與刀光對目標展開瘋狂連擊！',
     visualEffect: 'aurora_slash',
   },
   {
     id: 'delta_storm',
-    name: '德爾塔三角風暴 (Delta Storm)',
+    name: '三稜元素風暴 (Trinity Storm)',
     type: 'triple',
     requiredCharacterIds: ['cross', 'lucca', 'marle'],
     requiredSkillIds: ['lightning', 'napalm', 'glacier'],
@@ -94,7 +94,7 @@ export const COMBO_TECHS: ComboTech[] = [
   },
   {
     id: 'chrono_supernova',
-    name: '時空超新星 (Chrono Supernova)',
+    name: '沙漏新星 (Hourglass Nova)',
     type: 'triple',
     requiredCharacterIds: ['cross', 'lucca', 'magus'],
     requiredSkillIds: ['luminaire', 'flare', 'darkmatter'],
@@ -102,7 +102,7 @@ export const COMBO_TECHS: ComboTech[] = [
     damageMultiplier: 8.5,
     element: 'shadow',
     target: 'all',
-    description: '【禁忌神魔奧義】神聖天雷、核聚變烈陽與冥王暗物質融合，直接重塑戰場時空架構，造成毀滅性重創！',
+    description: '【禁忌神魔奧義】神聖天雷、核聚變烈陽與虛空星光融合，直接重塑戰場時空架構，造成毀滅性重創！',
     visualEffect: 'chrono_supernova',
   },
 ];

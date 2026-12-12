@@ -3,9 +3,9 @@ import { Character } from '../types/game';
 export const INITIAL_CHARACTERS: Character[] = [
   {
     id: 'cross',
-    name: '克羅斯 (Cross)',
+    name: '凱恩 (Kaien)',
     title: '時空劍士',
-    weapon: '村雨太刀',
+    weapon: '晨鋼長劍',
     element: 'lightning',
     color: '#ef4444',
     avatarBg: 'from-amber-600 to-red-700',
@@ -23,7 +23,7 @@ export const INITIAL_CHARACTERS: Character[] = [
     skills: [
       {
         id: 'cyclone',
-        name: '旋風斬 (Cyclone)',
+        name: '疾風刃 (Gale Edge)',
         description: '高速迴旋揮舞利刃，對全體敵人進行風暴斬擊',
         mpCost: 4,
         damageMultiplier: 1.4,
@@ -33,8 +33,8 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'spincut',
-        name: '拔刀狂斬 (Spincut)',
-        description: '凝聚全身鬥氣的強力居合拔刀斬，具備高暴擊率',
+        name: '昇弧斬 (Rising Arc)',
+        description: '凝聚全身鬥氣的強力居合迴旋劍，具備高暴擊率',
         mpCost: 6,
         damageMultiplier: 2.1,
         element: 'physical',
@@ -43,7 +43,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'lightning',
-        name: '天之雷光 (Lightning)',
+        name: '雷擊 (Storm Bolt)',
         description: '自次元引導天雷直擊敵人，造成強大雷電屬性傷害',
         mpCost: 8,
         damageMultiplier: 2.5,
@@ -53,7 +53,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'luminaire',
-        name: '神聖審判 (Luminaire)',
+        name: '光輝裁決 (Radiant Verdict)',
         description: '釋放光之奇點，對全場所有敵人造成終極神聖雷電天罰',
         mpCost: 20,
         damageMultiplier: 4.5,
@@ -65,9 +65,9 @@ export const INITIAL_CHARACTERS: Character[] = [
   },
   {
     id: 'lucca',
-    name: '露卡 (Lucca)',
-    title: '魔導技師',
-    weapon: '超聚能射線槍',
+    name: '薇洛 (Willow)',
+    title: '蒸汽發明家',
+    weapon: '蒸汽射釘槍',
     element: 'fire',
     color: '#f97316',
     avatarBg: 'from-amber-500 to-orange-700',
@@ -85,7 +85,7 @@ export const INITIAL_CHARACTERS: Character[] = [
     skills: [
       {
         id: 'flametoss',
-        name: '烈焰噴射 (Flame Toss)',
+        name: '蒸汽噴流 (Steam Jet)',
         description: '噴射壓縮高熱火焰，燃燒直線上的敵人',
         mpCost: 4,
         damageMultiplier: 1.6,
@@ -95,7 +95,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'napalm',
-        name: '凝固燃燒彈 (Napalm)',
+        name: '鍋爐炸彈 (Boiler Bomb)',
         description: '投擲高科技凝固火藥手榴彈，引發大範圍烈焰爆轟',
         mpCost: 10,
         damageMultiplier: 2.4,
@@ -105,7 +105,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'hypnowave',
-        name: '催眠頻率波 (Hypno Wave)',
+        name: '靜電嗡鳴 (Static Hum)',
         description: '發射聲波干擾器削弱敵人防禦並造成神經麻痺',
         mpCost: 6,
         damageMultiplier: 0.8,
@@ -115,7 +115,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'flare',
-        name: '超新星焦獄 (Flare)',
+        name: '熔陽爐心 (Sunforge)',
         description: '人工引發微型恆星核聚變，焚毀場上所有敵對目標',
         mpCost: 22,
         damageMultiplier: 4.8,
@@ -127,9 +127,9 @@ export const INITIAL_CHARACTERS: Character[] = [
   },
   {
     id: 'marle',
-    name: '瑪爾 (Marle)',
-    title: '王國王女',
-    weapon: '瓦爾基里十字弩',
+    name: '瑟琳 (Celine)',
+    title: '神殿弓手',
+    weapon: '晨光長弓',
     element: 'water',
     color: '#38bdf8',
     avatarBg: 'from-cyan-500 to-blue-700',
@@ -147,7 +147,7 @@ export const INITIAL_CHARACTERS: Character[] = [
     skills: [
       {
         id: 'aura',
-        name: '祈願光環 (Aura)',
+        name: '癒光 (Mending Light)',
         description: '以溫暖的治癒光芒回復一名夥伴的生命值',
         mpCost: 3,
         damageMultiplier: 0,
@@ -158,7 +158,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'ice',
-        name: '凝霜冰錐 (Ice)',
+        name: '霜晶箭 (Frost Arrow)',
         description: '凝結大氣水分子化為絕對零度的寒冰之刺',
         mpCost: 5,
         damageMultiplier: 1.8,
@@ -168,7 +168,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'cure_all',
-        name: '全域甘露 (Cure All)',
+        name: '治癒之雨 (Healing Rain)',
         description: '降下神聖之雨，滋潤並大幅回復全體夥伴的 HP',
         mpCost: 12,
         damageMultiplier: 0,
@@ -179,7 +179,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'glacier',
-        name: '極地永凍暴 (Glacier)',
+        name: '凜冬疾風 (Winter Gale)',
         description: '呼喚遠古冰河紀元之風，將全體敵人凍結在萬年玄冰中',
         mpCost: 18,
         damageMultiplier: 3.8,
@@ -191,7 +191,7 @@ export const INITIAL_CHARACTERS: Character[] = [
   },
   {
     id: 'robo',
-    name: '羅波 (Robo R-66Y)',
+    name: '齒輪 (Cog C-07)',
     title: '機械守衛',
     weapon: '重型火箭鐵拳',
     element: 'physical',
@@ -211,7 +211,7 @@ export const INITIAL_CHARACTERS: Character[] = [
     skills: [
       {
         id: 'robotackle',
-        name: '鋼鐵重撞 (Robo Tackle)',
+        name: '齒輪衝撞 (Gear Ram)',
         description: '全速噴射引擎衝撞，給予敵人沉重的物理粉碎傷害',
         mpCost: 4,
         damageMultiplier: 1.8,
@@ -221,7 +221,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'healbeam',
-        name: '修復光束 (Heal Beam)',
+        name: '修復脈衝 (Repair Pulse)',
         description: '射出納米修復波，回復全體隊員的生命值',
         mpCost: 8,
         damageMultiplier: 0,
@@ -232,7 +232,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'laserspin',
-        name: '迴旋雷射 (Laser Spin)',
+        name: '稜鏡掃射 (Prism Sweep)',
         description: '頭部核心放射高功率切斷雷射，掃蕩全體敵人',
         mpCost: 10,
         damageMultiplier: 2.2,
@@ -242,7 +242,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'shock',
-        name: '極限超導過載 (Shock)',
+        name: '超載電弧 (Overcharge)',
         description: '引爆內部微型反應爐向周圍釋放千萬伏特電漿風暴',
         mpCost: 20,
         damageMultiplier: 4.2,
@@ -254,9 +254,9 @@ export const INITIAL_CHARACTERS: Character[] = [
   },
   {
     id: 'ayla',
-    name: '艾拉 (Ayla)',
-    title: '原始部族長',
-    weapon: '古神拳套',
+    name: '烈娜 (Rena)',
+    title: '赤石部族戰士',
+    weapon: '赤石拳套',
     element: 'physical',
     color: '#10b981',
     avatarBg: 'from-emerald-600 to-teal-800',
@@ -274,8 +274,8 @@ export const INITIAL_CHARACTERS: Character[] = [
     skills: [
       {
         id: 'catscratch',
-        name: '狂野撕咬 (Cat Scratch)',
-        description: '如劍齒虎般敏捷飛撲狂抓，連續多段重擊',
+        name: '狼牙連爪 (Wolf Claw)',
+        description: '如野狼般敏捷飛撲狂抓，連續多段重擊',
         mpCost: 3,
         damageMultiplier: 2.0,
         element: 'physical',
@@ -284,7 +284,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'tailspin',
-        name: '暴龍甩尾 (Tail Spin)',
+        name: '旋風踢擊 (Whirl Kick)',
         description: '狂野迴旋重擊，震飛並重創全體敵人',
         mpCost: 7,
         damageMultiplier: 2.2,
@@ -294,7 +294,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'rockthrow',
-        name: '巨石投擲 (Rock Throw)',
+        name: '巨石投擲 (Boulder Hurl)',
         description: '舉起百斤巨石砸向目標，造成毀滅性粉碎打擊',
         mpCost: 6,
         damageMultiplier: 2.8,
@@ -306,9 +306,9 @@ export const INITIAL_CHARACTERS: Character[] = [
   },
   {
     id: 'magus',
-    name: '瑪瑟斯 (Magus)',
-    title: '魔王 / 冥王術士',
-    weapon: '絕望鐮刀',
+    name: '夜梟 (Nox)',
+    title: '流放星術士',
+    weapon: '星蝕法杖',
     element: 'shadow',
     color: '#a855f7',
     avatarBg: 'from-purple-800 to-indigo-950',
@@ -326,8 +326,8 @@ export const INITIAL_CHARACTERS: Character[] = [
     skills: [
       {
         id: 'shadowsieve',
-        name: '暗影死神鐮 (Shadow Sieve)',
-        description: '撕裂空間的冥界斬擊，吞噬目標的生命精華',
+        name: '暗影收割 (Umbral Reap)',
+        description: '撕裂空間的暗影斬擊，吞噬目標的生命精華',
         mpCost: 8,
         damageMultiplier: 2.5,
         element: 'shadow',
@@ -336,7 +336,7 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'blackhole',
-        name: '微型黑洞 (Black Hole)',
+        name: '重力深井 (Gravity Well)',
         description: '創造重力塌陷奇點，將全體敵人拉入暗物質深淵',
         mpCost: 16,
         damageMultiplier: 3.5,
@@ -346,8 +346,8 @@ export const INITIAL_CHARACTERS: Character[] = [
       },
       {
         id: 'darkmatter',
-        name: '終焉暗物質 (Dark Matter)',
-        description: '詠唱禁忌的古代冥王咒語，引爆毀滅星辰的宇宙暗物質',
+        name: '虛空星爆 (Void Star)',
+        description: '詠唱禁忌的古代星術咒語，引爆毀滅星辰的宇宙暗物質',
         mpCost: 26,
         damageMultiplier: 5.2,
         element: 'shadow',

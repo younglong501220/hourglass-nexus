@@ -1,13 +1,18 @@
 import { EraId, EraInfo } from '../types/game';
+import imgPrehistoric from '../assets/images/era_prehistoric_1790569358106.jpg';
+import imgMedieval from '../assets/images/era_medieval.svg';
+import imgSteamFair from '../assets/images/era_steam_fair.svg';
+import imgWasteland from '../assets/images/era_rust_wasteland.svg';
+import imgSandGarden from '../assets/images/era_sand_garden.svg';
 
 export const ERAS_DATA: Record<EraId, EraInfo> = {
   BC_65M: {
     id: 'BC_65M',
     name: '原始時代',
-    timePeriod: 'B.C. 65,000,000',
+    timePeriod: '砂曆前 30,000 年',
     subtitle: '巨獸咆哮與原始部族的大地',
-    description: '火山熾熱噴發，參天巨樹與野性暴龍肆虐的大陸。部族首領艾拉守護著古老的火種與大地秘密。在這裡埋下的每一顆種子，都將在千萬年後引發翻天覆地的時空漣漪。',
-    image: '/src/assets/images/era_prehistoric_1790569358106.jpg',
+    description: '火山熾熱噴發，參天巨樹與野性暴龍肆虐的大陸。部族首領烈娜守護著古老的火種與大地秘密。在這裡埋下的每一顆種子，都將在數萬年後引發翻天覆地的時空漣漪。',
+    image: imgPrehistoric,
     bgGradient: 'from-amber-950 via-stone-900 to-emerald-950',
     themeMusicType: 'prehistoric',
     landmarks: [
@@ -27,8 +32,8 @@ export const ERAS_DATA: Record<EraId, EraInfo> = {
       },
       {
         id: 'primal_tribe',
-        name: '伊歐卡部族營地',
-        description: '崇尚力量與篝火的部落，艾拉在此傳授原始武鬥之奧秘。',
+        name: '赤石部族營地',
+        description: '崇尚力量與篝火的部落，烈娜在此傳授原始武鬥之奧秘。',
         icon: '🏕️',
         actionType: 'talk',
       },
@@ -37,24 +42,24 @@ export const ERAS_DATA: Record<EraId, EraInfo> = {
   AD_600: {
     id: 'AD_600',
     name: '中世紀王國',
-    timePeriod: 'A.D. 600',
+    timePeriod: '砂曆 820 年',
     subtitle: '騎士榮光與魔王軍陰影的亂世',
-    description: '加爾迪亞王國正面臨魔王軍團的全面威脅。大教堂陰暗走廊裡潛藏著魔物的擬態，王室寶庫與神秘森林妖精需要你的救援。',
-    image: '/src/assets/images/chrono_hero_banner_1790569341130.jpg',
+    description: '艾斯塔王國正面臨魔王軍團的全面威脅。大教堂陰暗走廊裡潛藏著魔物的擬態，王室寶庫與神秘森林妖精需要你的救援。',
+    image: imgMedieval,
     bgGradient: 'from-slate-900 via-indigo-950 to-amber-950',
     themeMusicType: 'medieval',
     landmarks: [
       {
         id: 'guardia_castle_past',
-        name: '加爾迪亞王城大殿',
-        description: '若在此修復皇家國庫防禦機關，千禧年未來的皇家寶庫將為你敞開！',
+        name: '艾斯塔王城大殿',
+        description: '若在此修復皇家國庫防禦機關，百年祭未來的皇家寶庫將為你敞開！',
         icon: '🏰',
         actionType: 'butterfly',
       },
       {
         id: 'cathedral_shadows',
-        name: '真理大教堂地下迷宮',
-        description: '被蛇妖擬態盤據的邪惡修道院，解救被困王后與林之精靈。',
+        name: '晨鐘大教堂地下迷宮',
+        description: '被蛇妖擬態盤據的邪惡修道院，解救被困的鐘匠與林之精靈。',
         icon: '⛪',
         actionType: 'boss',
       },
@@ -69,31 +74,31 @@ export const ERAS_DATA: Record<EraId, EraInfo> = {
   },
   AD_1000: {
     id: 'AD_1000',
-    name: '現代千禧盛典',
-    timePeriod: 'A.D. 1000',
+    name: '百年蒸汽祭',
+    timePeriod: '砂曆 1220 年',
     subtitle: '慶典煙火與次元裂隙的起點',
-    description: '加爾迪亞王國建國一千年慶典！街道上洋溢著歡騰的音樂與氣球。天才發明家露卡在廣場中央展示「次元物質傳送機」，而那場突如其來的命運共鳴即將撕裂時空。',
-    image: '/src/assets/images/era_fair_present_1790569383934.jpg',
+    description: '艾斯塔城的百年蒸汽祭！街道上洋溢著歡騰的音樂與氣球。天才發明家薇洛在廣場中央展示「星門羅盤」，而那場突如其來的命運共鳴即將撕裂時空。',
+    image: imgSteamFair,
     bgGradient: 'from-blue-950 via-slate-900 to-indigo-950',
     themeMusicType: 'present',
     landmarks: [
       {
         id: 'teleport_stage',
-        name: '露卡的傳送展台',
-        description: '時空裂隙開啟之地，神秘吊墜微光閃爍，連通無盡時代的起點。',
+        name: '薇洛的星門展台',
+        description: '時空裂隙開啟之地，神秘墜飾微光閃爍，連通無盡時代的起點。',
         icon: '🌀',
         actionType: 'explore',
       },
       {
         id: 'millennium_vault',
-        name: '千禧王立聖物館',
+        name: '王立鐘錶博物館',
         description: '收藏著千年歷代珍寶，若歷史曾被改變，這裡會陳列出虹色神兵！',
         icon: '🏛️',
         actionType: 'explore',
       },
       {
         id: 'fair_tavern',
-        name: '加爾迪亞慶典酒館',
+        name: '艾斯塔祭典酒館',
         description: '旅人們講述著各地不可思議的傳聞，包括時空裂隙的目擊情報。',
         icon: '🍺',
         actionType: 'talk',
@@ -103,10 +108,10 @@ export const ERAS_DATA: Record<EraId, EraInfo> = {
   AD_2300: {
     id: 'AD_2300',
     name: '機械廢土 / 穹頂綠洲',
-    timePeriod: 'A.D. 2300',
+    timePeriod: '砂曆 2480 年',
     subtitle: '終焉殘片與文明餘燼的世界',
-    description: '天空中飄灑著酸雨，鋼鐵穹頂與枯萎的大地在哭泣——但若你在 6500 萬年前種下世界樹之種，這裡將誕生不可思議的「艾登神木綠洲」，為倖存人類帶來希望！',
-    image: '/src/assets/images/era_wasteland_1790569373207.jpg',
+    description: '天空中飄灑著酸雨，鋼鐵穹頂與枯萎的大地在哭泣——但若你在 三萬年前種下世界樹之種，這裡將誕生不可思議的「翠蔭神木綠洲」，為倖存人類帶來希望！',
+    image: imgWasteland,
     bgGradient: 'from-zinc-950 via-slate-900 to-teal-950',
     themeMusicType: 'future',
     landmarks: [
@@ -120,14 +125,14 @@ export const ERAS_DATA: Record<EraId, EraInfo> = {
       {
         id: 'derelict_factory',
         name: '遺棄機械生化工廠',
-        description: '沉睡著失控的守護核心機器人 R-66Y（羅波），重啟主伺服器修復他！',
+        description: '沉睡著失控的守護核心機器人 C-07（齒輪），重啟主伺服器修復他！',
         icon: '🤖',
         actionType: 'boss',
       },
       {
         id: 'thermal_power_station',
         name: '深層地熱超導中樞',
-        description: '修復古代地熱發電機，能量將反向跨越時空激發「時之夾縫」的終極傳送機能！',
+        description: '修復古代地熱發電機，能量將反向跨越時空激發「時砂之庭」的終極傳送機能！',
         icon: '⚡',
         actionType: 'butterfly',
       },
@@ -135,31 +140,31 @@ export const ERAS_DATA: Record<EraId, EraInfo> = {
   },
   END_OF_TIME: {
     id: 'END_OF_TIME',
-    name: '時之夾縫',
+    name: '時砂之庭',
     timePeriod: '∞ 永恆維度',
-    subtitle: '孤寂路燈與所有時間的交匯處',
-    description: '所有在時空迷失之人的最後避難所。一盞孤獨的昏黃街燈，一位神秘的長者，以及連接所有時代的神奇次元水桶與終焉核心（Omega Lavos Core）。',
-    image: '/src/assets/images/chrono_hero_banner_1790569341130.jpg',
+    subtitle: '星沙庭園與所有時間的交匯處',
+    description: '所有迷失於時空之人的避難所。一座漂浮在星海中的沙之庭園，一位拄著手杖的沙漏守門人，以及連接所有時代的星門環與噬時虛核的漆黑裂口。',
+    image: imgSandGarden,
     bgGradient: 'from-purple-950 via-slate-950 to-indigo-950',
     themeMusicType: 'end_of_time',
     landmarks: [
       {
         id: 'eternal_streetlamp',
-        name: '永恆之長者與路燈',
-        description: '掌握全宇宙因果之線的賢者，在此可聆聽命運指引與回復全體狀態。',
+        name: '沙漏守門人與星燈',
+        description: '守護時砂的守門人，在此可聆聽命運指引與回復全體狀態。',
         icon: '🏮',
         actionType: 'talk',
       },
       {
         id: 'dimensional_gate_hub',
-        name: '萬象時空水桶陣',
+        name: '萬象星門環',
         description: '可直接穿梭於任何已解鎖的時代節點，無限制跳躍！',
         icon: '🕳️',
         actionType: 'explore',
       },
       {
         id: 'omega_abyss',
-        name: '終焉降臨點：奧米加核心',
+        name: '終焉降臨點：噬時虛核',
         description: '吞噬所有時間線的毀滅寄生獸！唯有齊心協力的最強合體技才能拯救宇宙！',
         icon: '👁️',
         actionType: 'boss',

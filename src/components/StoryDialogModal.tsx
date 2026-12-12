@@ -97,7 +97,7 @@ export const StoryDialogModal: React.FC<StoryDialogModalProps> = ({
                 type="text"
                 value={customInput}
                 onChange={(e) => setCustomInput(e.target.value)}
-                placeholder="例如：嘗試用拔刀斬切斷電弧、呼喚警衛隊、向露卡索取能量核心..."
+                placeholder="例如：嘗試用迴旋劍切斷電弧、呼喚警衛隊、向薇洛索取能量核心..."
                 className="flex-1 bg-slate-950/90 border border-blue-800 rounded px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 font-mono"
               />
               <button

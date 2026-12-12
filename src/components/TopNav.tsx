@@ -35,8 +35,8 @@ export const TopNav: React.FC<TopNavProps> = ({
         onClick={() => handleNav('era_map')}
         className="text-base sm:text-lg font-bold tracking-tight text-white hover:text-amber-300 transition-colors font-serif-cinzel flex items-center gap-2"
       >
-        <span className="text-amber-400 font-pixel text-xs">CHRONO</span>
-        <span>時空之輪：因果迴廊</span>
+        <span className="text-amber-400 font-pixel text-xs">HOURGLASS</span>
+        <span>因果迴廊：沙漏旅人</span>
       </button>
 
       {/* Zone 2: 4-6 clean text navigation links */}

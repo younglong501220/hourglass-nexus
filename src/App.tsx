@@ -130,13 +130,13 @@ export default function App() {
     // If beat specific bosses, trigger causality or ending
     if (enemyId === 'tyrano_boss') {
       triggerCausalityEvent('tame_tyrano');
-      setStoryNotification('🏆 擊敗原始古代霸王暴龍！中世紀因此誕生龍騎士衛隊，全體暴擊率 +15%！');
+      setStoryNotification('🏆 擊敗熔岩霸龍！中世紀因此誕生龍騎士衛隊，全體暴擊率 +15%！');
     } else if (enemyId === 'yakra_boss') {
       triggerCausalityEvent('dryad_rescue');
-      setStoryNotification('🏆 擊破偽裝主教雅庫拉！解救森林精靈，千禧年獲得太陽之石，合體技威力 +30%！');
+      setStoryNotification('🏆 擊破偽裝主教千針蟲！解救森林精靈，百年祭獲得太陽之石，合體技威力 +30%！');
     } else if (enemyId === 'guardian_core_boss') {
       triggerCausalityEvent('repair_generator');
-      setStoryNotification('🏆 奪回工廠主機，重啟超導反應爐！時之夾縫能量充盈，每回合自動回復 MP！');
+      setStoryNotification('🏆 奪回工廠主機，重啟超導反應爐！時砂之庭能量充盈，每回合自動回復 MP！');
     } else if (enemyId === 'omega_core') {
       // Unlock Ending
       setEndings((ePrev) =>
@@ -149,7 +149,7 @@ export default function App() {
           return e;
         })
       );
-      setStoryNotification('🌟 【歷史救贖】終焉奧米加核心消散！拯救全宇宙的時間線，達成歷史終局！');
+      setStoryNotification('🌟 【歷史救贖】噬時虛核消散！拯救全宇宙的時間線，達成歷史終局！');
       setCurrentStoryStepId('omega_victory');
       setActiveTab('story');
       return;
@@ -237,12 +237,12 @@ export default function App() {
     } else if (
       lower.includes('傳送') ||
       lower.includes('調') ||
-      lower.includes('露卡') ||
+      lower.includes('薇洛') ||
       lower.includes('機器') ||
       lower.includes('頻率') ||
       lower.includes('準備')
     ) {
-      setStoryNotification(`🔧 【自訂行動反饋】你與露卡緊密配合調整次元頻率：「${actionText}」！獲得額外魔導乙太！`);
+      setStoryNotification(`🔧 【自訂行動反饋】你與薇洛緊密配合調整次元頻率：「${actionText}」！獲得額外魔導乙太！`);
       setInventory((prev) =>
         prev.map((it) => (it.id === 'ether' ? { ...it, quantity: it.quantity + 2 } : it))
       );
@@ -250,8 +250,8 @@ export default function App() {
       setCurrentStoryStepId('arrive_ad_600_calibrated');
     } else if (
       lower.includes('跳') ||
-      lower.includes('吊墜') ||
-      lower.includes('項鍊') ||
+      lower.includes('墜飾') ||
+      lower.includes('墜飾') ||
       lower.includes('衝') ||
       lower.includes('追')
     ) {
@@ -262,7 +262,7 @@ export default function App() {
     } else {
       // General creative action
       setStoryNotification(
-        `✨ 【自訂行動反饋】你執行了：「${actionText}」！在時空吊墜的光芒激盪下，歷史產生了奇妙的因果漣漪！`
+        `✨ 【自訂行動反饋】你執行了：「${actionText}」！在沙漏墜飾的光芒激盪下，歷史產生了奇妙的因果漣漪！`
       );
       // If in prologue, advance to calibrated
       if (currentStoryStepId === 'prologue') {
@@ -277,7 +277,7 @@ export default function App() {
     if (landmarkId === 'sacred_crater') {
       triggerCausalityEvent('seed_planted');
       setStoryNotification(
-        '🌱 【因果改寫成功】在 6500 萬年前火山播下世界樹之種！西元 2300 年廢土已化為艾登綠洲！全體 HP 上限 +40！'
+        '🌱 【因果改寫成功】在 三萬年前火山播下世界樹之種！砂曆 2480 年廢土已化為翠蔭綠洲！全體 HP 上限 +40！'
       );
       setActiveTab('causality');
     } else if (landmarkId === 'tyrano_lair') {
@@ -285,7 +285,7 @@ export default function App() {
     } else if (landmarkId === 'guardia_castle_past') {
       triggerCausalityEvent('royal_treasury_seal');
       setStoryNotification(
-        '🏰 【因果改寫成功】加強王城寶庫封印而不私自開啟！四百年後千禧寶庫將凝聚出【虹色鎧甲】(傷害減免 25%)！'
+        '🏰 【因果改寫成功】加強王城寶庫封印而不私自開啟！四百年後百年祭寶庫將凝聚出【虹色鎧甲】(傷害減免 25%)！'
       );
       setActiveTab('causality');
     } else if (landmarkId === 'cathedral_shadows') {
@@ -293,13 +293,13 @@ export default function App() {
     } else if (landmarkId === 'mystic_forest') {
       triggerCausalityEvent('dryad_rescue');
       setStoryNotification(
-        '🌲 【因果改寫成功】解救迷霧修道院森林妖精！千禧年獲得太陽之石護身符，全體合體技威力 +30%！'
+        '🌲 【因果改寫成功】解救迷霧修道院森林妖精！百年祭獲得太陽之石護身符，全體合體技威力 +30%！'
       );
       setActiveTab('causality');
     } else if (landmarkId === 'eden_oasis') {
       if (causalityFlags['seed_planted']) {
         setStoryNotification(
-          '🌟 【命運神兵】你在世界樹核心拔出傳說聖劍【因果折光】！克羅斯攻擊力大幅飆升！'
+          '🌟 【命運神兵】你在世界樹核心拔出傳說聖劍【因果折光】！凱恩攻擊力大幅飆升！'
         );
         setCharacters((prev) =>
           prev.map((c) => (c.id === 'cross' ? { ...c, atk: c.atk + 20, maxHp: c.maxHp + 30 } : c))
@@ -312,7 +312,7 @@ export default function App() {
     } else if (landmarkId === 'thermal_power_station') {
       triggerCausalityEvent('repair_generator');
       setStoryNotification(
-        '⚡ 【因果改寫成功】修復超導地熱反應堆！能量逆流至時之夾縫，戰鬥中每回合自動回復 6 MP！'
+        '⚡ 【因果改寫成功】修復超導地熱反應堆！能量逆流至時砂之庭，戰鬥中每回合自動回復 6 MP！'
       );
       setActiveTab('causality');
     } else if (landmarkId === 'omega_abyss') {
@@ -329,7 +329,7 @@ export default function App() {
         }))
       );
       soundManager.playHeal();
-      setStoryNotification('🏮 永恆街燈的慈祥光芒完全回復了全體隊員的 HP 與 MP！');
+      setStoryNotification('🏮 星燈的溫暖光芒完全回復了全體隊員的 HP 與 MP！');
     } else {
       // General explore / talk
       setCurrentStoryStepId(
@@ -523,11 +523,11 @@ export default function App() {
       <footer className="w-full border-t border-blue-950/80 bg-slate-950 px-6 py-4 mt-auto">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2 font-mono">
           <div className="flex items-center gap-2">
-            <span>致敬 1995 坂口博信 ‧ 堀井雄二 ‧ 鳥山明 ‧ 光田康典</span>
+            <span>原創時空冒險 RPG</span>
             <span>·</span>
-            <span>Chrono Trigger Homage</span>
+            <span>Original Time-Travel RPG</span>
           </div>
-          <div>時空之輪：因果迴廊 ‧ Web Audio 16-bit Synthesizer & ATB Engine</div>
+          <div>因果迴廊：沙漏旅人 ‧ Web Audio 16-bit Synthesizer & ATB Engine</div>
         </div>
       </footer>
     </div>

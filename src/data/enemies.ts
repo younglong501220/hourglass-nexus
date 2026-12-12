@@ -24,7 +24,7 @@ export const ALL_ENEMIES: Record<string, Enemy> = {
   },
   gato_mark2: {
     id: 'gato_mark2',
-    name: '狂暴歌唱機器人格托',
+    name: '發條拳擊稻草人',
     title: '慶典試煉機關',
     era: 'AD_1000',
     maxHp: 280,
@@ -39,7 +39,7 @@ export const ALL_ENEMIES: Record<string, Enemy> = {
     spriteIcon: '🤖',
     actions: [
       { name: '鋼鐵大風車拳', type: 'attack', damage: 28 },
-      { name: '金屬歡樂重壓', type: 'tech', damage: 45, dialogue: '「我有鋼鐵肌肉，我有金屬骨骼～接招吧！」' },
+      { name: '發條連環拳', type: 'tech', damage: 45, dialogue: '「發條上緊！連續拳擊開始！」' },
     ],
   },
 
@@ -66,7 +66,7 @@ export const ALL_ENEMIES: Record<string, Enemy> = {
   },
   tyrano_boss: {
     id: 'tyrano_boss',
-    name: '原始古代霸王暴龍 (Tyrano Rex)',
+    name: '熔岩霸龍 (Magma Rex)',
     title: '白堊紀火山霸主',
     era: 'BC_65M',
     maxHp: 580,
@@ -111,7 +111,7 @@ export const ALL_ENEMIES: Record<string, Enemy> = {
   },
   yakra_boss: {
     id: 'yakra_boss',
-    name: '偽裝主教雅庫拉 (Yakra)',
+    name: '偽裝主教・千針蟲 (Needle Mimic)',
     title: '魔王軍真理長老',
     era: 'AD_600',
     maxHp: 650,
@@ -128,7 +128,7 @@ export const ALL_ENEMIES: Record<string, Enemy> = {
     isBoss: true,
     actions: [
       { name: '針刺狂射', type: 'attack', damage: 35 },
-      { name: '魔神震波', type: 'tech', damage: 58, dialogue: '雅庫拉咆哮：「愚蠢的人類，王國終將臣服於魔王大人！」' },
+      { name: '魔神震波', type: 'tech', damage: 58, dialogue: '千針蟲咆哮：「愚蠢的人類，王國終將臣服於魔王大人！」' },
       { name: '黑暗大地震', type: 'tech', damage: 75, element: 'shadow' },
     ],
   },
@@ -181,8 +181,8 @@ export const ALL_ENEMIES: Record<string, Enemy> = {
   // END OF TIME - Final Boss
   omega_core: {
     id: 'omega_core',
-    name: '終焉宿主・奧米加核心 (Omega Lavos Core)',
-    title: '跨越億年吞噬星球的時空之卵',
+    name: '噬時虛核 (Void Devourer Core)',
+    title: '在時間裂縫中啃食歷史的虛無之核',
     era: 'END_OF_TIME',
     maxHp: 1500,
     hp: 1500,
@@ -196,9 +196,9 @@ export const ALL_ENEMIES: Record<string, Enemy> = {
     spriteIcon: '🌌',
     isBoss: true,
     actions: [
-      { name: '毀滅光粒激盪 (Destruction Beams)', type: 'attack', damage: 55 },
-      { name: '邪靈之雨 (Rain of Despair)', type: 'tech', damage: 78, dialogue: '時空裂隙降下燃燒紅光的星殞流星雨！' },
-      { name: '時空坍縮大奇點 (Cosmic Collapse)', type: 'tech', damage: 110, element: 'shadow', dialogue: '【警告】奧米加核心引動了全宇宙歷史的總崩壞！' },
+      { name: '虛蝕光束 (Void Beams)', type: 'attack', damage: 55 },
+      { name: '灰燼之雨 (Ashfall)', type: 'tech', damage: 78, dialogue: '時空裂隙中落下灰白色的燃燒沙塵！' },
+      { name: '時空坍縮大奇點 (Cosmic Collapse)', type: 'tech', damage: 110, element: 'shadow', dialogue: '【警告】噬時虛核引動了全宇宙歷史的總崩壞！' },
     ],
   },
 };

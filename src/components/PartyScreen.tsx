@@ -148,8 +148,8 @@ export const PartyScreen: React.FC<PartyScreenProps> = ({
           </div>
 
           <div className="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400 leading-relaxed font-sans-tc">
-            💡 戰術小提示：將克羅斯、露卡與瑪爾同時配置進隊伍，在戰鬥中雙方蓄滿 ATB 即可直接啟動經典的
-            【火焰旋風輪】、【極光十字斬】與【冰炎雙重爆】！
+            💡 戰術小提示：將凱恩、薇洛與瑟琳同時配置進隊伍，在戰鬥中雙方蓄滿 ATB 即可直接啟動
+            【灰燼旋風】、【極光十字斬】與【冰炎雙重爆】！
           </div>
         </div>
 

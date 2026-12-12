@@ -250,18 +250,16 @@ class SoundManager {
     this.initCtx();
     if (!this.ctx || !this.sfxGain) return;
 
-    // Iconic JRPG fanfare melody
-    // C5, C5, C5, C5, G#4, A#4, C5 -> G#4, C5
+    // Original victory jingle: rising thirds that resolve on a held chord tone
     const melody = [
-      { note: 523.25, dur: 0.12, time: 0 },
-      { note: 523.25, dur: 0.12, time: 0.12 },
-      { note: 523.25, dur: 0.12, time: 0.24 },
-      { note: 523.25, dur: 0.28, time: 0.36 },
-      { note: 415.30, dur: 0.28, time: 0.65 },
-      { note: 466.16, dur: 0.28, time: 0.95 },
-      { note: 523.25, dur: 0.16, time: 1.25 },
-      { note: 466.16, dur: 0.16, time: 1.45 },
-      { note: 523.25, dur: 0.6, time: 1.65 },
+      { note: 392.0, dur: 0.12, time: 0 },
+      { note: 493.88, dur: 0.12, time: 0.12 },
+      { note: 587.33, dur: 0.12, time: 0.24 },
+      { note: 523.25, dur: 0.2, time: 0.38 },
+      { note: 659.25, dur: 0.2, time: 0.62 },
+      { note: 587.33, dur: 0.14, time: 0.86 },
+      { note: 698.46, dur: 0.14, time: 1.02 },
+      { note: 783.99, dur: 0.6, time: 1.2 },
     ];
 
     melody.forEach(({ note, dur, time }) => {
@@ -299,11 +297,11 @@ class SoundManager {
     let beatSpeed = 400; // ms per note
 
     if (theme === 'present') {
-      // Millennium Fair carnival bounce (C major pentatonic cheerful)
+      // Steam festival bounce (C major pentatonic cheerful)
       notes = [523.25, 659.25, 783.99, 880, 783.99, 659.25, 587.33, 659.25];
       beatSpeed = 240;
     } else if (theme === 'medieval') {
-      // Wind Scene / Kingdom homage (D minor heroic & gentle)
+      // Kingdom theme (D minor heroic & gentle)
       notes = [293.66, 349.23, 440, 523.25, 440, 392, 349.23, 293.66];
       beatSpeed = 360;
     } else if (theme === 'prehistoric') {

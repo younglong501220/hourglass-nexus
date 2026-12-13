@@ -1,5 +1,6 @@
 import React from 'react';
-import { Volume2, VolumeX, Monitor, Sparkles, RotateCcw } from 'lucide-react';
+import { Volume2, VolumeX, Monitor, Sparkles, RotateCcw, BookOpen } from 'lucide-react';
+import { MusicControl } from './MusicControl';
 import { soundManager } from '../audio/soundManager';
 
 export type ActiveTab = 'era_map' | 'battle' | 'causality' | 'party' | 'story';
@@ -13,6 +14,7 @@ interface TopNavProps {
   scanlinesEnabled: boolean;
   onToggleScanlines: () => void;
   onResetGame?: () => void;
+  onOpenGuide?: () => void;
 }
 
 export const TopNav: React.FC<TopNavProps> = ({
@@ -24,6 +26,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   scanlinesEnabled,
   onToggleScanlines,
   onResetGame,
+  onOpenGuide,
 }) => {
   const handleNav = (tab: ActiveTab) => {
     soundManager.playCursor();
@@ -31,7 +34,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   };
 
   return (
-    <header className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-blue-900/60 bg-slate-950/95 sticky top-0 z-50 backdrop-blur-md">
+    <header className="flex flex-wrap md:flex-nowrap items-center justify-between gap-y-2 px-4 sm:px-6 py-3 border-b border-blue-900/60 bg-slate-950/95 sticky top-0 z-50 backdrop-blur-md">
       {/* Zone 1: Single text element wordmark in display face */}
       <button
         onClick={() => handleNav('era_map')}
@@ -42,7 +45,8 @@ export const TopNav: React.FC<TopNavProps> = ({
       </button>
 
       {/* Zone 2: 4-6 clean text navigation links */}
-      <nav className="hidden md:flex items-center gap-5 text-xs sm:text-sm font-medium text-slate-400">
+      {/* 手機上分頁移到第二排並可左右滑動（原本在手機上完全隱藏，隊伍與戰鬥畫面進不去） */}
+      <nav className="order-last md:order-none w-full md:w-auto flex items-center gap-5 overflow-x-auto pb-1 md:pb-0 text-xs sm:text-sm font-medium text-slate-400">
         <button
           onClick={() => handleNav('era_map')}
           className={`transition-colors hover:text-slate-100 whitespace-nowrap ${
@@ -94,6 +98,21 @@ export const TopNav: React.FC<TopNavProps> = ({
 
       {/* Zone 3: 1-2 primary actions */}
       <div className="flex items-center gap-2">
+        {onOpenGuide && (
+          <button
+            onClick={() => {
+              soundManager.playCursor();
+              onOpenGuide();
+            }}
+            title="遊戲說明與玩法建議"
+            aria-label="遊戲說明與玩法建議"
+            className="p-2 rounded border text-xs transition-all flex items-center gap-1 bg-slate-900 border-slate-700 text-slate-300 hover:text-white"
+          >
+            <BookOpen className="w-4 h-4" />
+            <span className="hidden sm:inline">說明</span>
+          </button>
+        )}
+        <MusicControl />
         {onResetGame && (
           <button
             onClick={onResetGame}
@@ -118,7 +137,7 @@ export const TopNav: React.FC<TopNavProps> = ({
 
         <button
           onClick={onToggleMute}
-          title={isMuted ? '取消靜音 (播放 16-bit 音效與主題曲)' : '靜音'}
+          title={isMuted ? '取消全部靜音（音效與音樂）' : '全部靜音（音效與音樂）'}
           className={`p-2 rounded border text-xs transition-all flex items-center gap-1 ${
             !isMuted
               ? 'bg-blue-950/80 border-blue-500 text-cyan-300'
@@ -126,7 +145,7 @@ export const TopNav: React.FC<TopNavProps> = ({
           }`}
         >
           {!isMuted ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-          <span className="hidden sm:inline font-mono">{!isMuted ? 'BGM' : 'MUTE'}</span>
+          <span className="hidden sm:inline font-mono">{!isMuted ? 'SOUND' : 'MUTE'}</span>
         </button>
       </div>
     </header>

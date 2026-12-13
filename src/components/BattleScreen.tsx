@@ -66,9 +66,8 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
   const battleLoopRef = useRef<number | null>(null);
   const logContainerRef = useRef<HTMLDivElement>(null);
 
-  // Play battle music on start
+  // 背景音樂改由 musicPlayer（作者原創 mp3）負責，這裡只在離開戰鬥時停止戰鬥迴圈
   useEffect(() => {
-    soundManager.playEraBgm('battle');
     return () => {
       if (battleLoopRef.current) cancelAnimationFrame(battleLoopRef.current);
     };

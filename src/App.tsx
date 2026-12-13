@@ -11,6 +11,7 @@ import { ALL_ENEMIES } from './data/enemies';
 import { ERAS_DATA } from './data/eras';
 import { INITIAL_CAUSALITY_EVENTS, GAME_ENDINGS } from './data/butterflyMatrix';
 import { STORY_SCENARIOS } from './data/storyScenarios';
+import { musicPlayer } from './audio/musicPlayer';
 import { soundManager } from './audio/soundManager';
 
 import { TopNav, ActiveTab } from './components/TopNav';
@@ -19,6 +20,7 @@ import { BattleScreen } from './components/BattleScreen';
 import { CausalityMatrixScreen } from './components/CausalityMatrixScreen';
 import { PartyScreen } from './components/PartyScreen';
 import { StoryDialogModal } from './components/StoryDialogModal';
+import { GuideModal } from './components/GuideModal';
 
 import { Sparkles, Compass, Swords, ShieldCheck, Heart, AlertCircle, RefreshCw } from 'lucide-react';
 import { usePersistentState, clearSavesWithPrefix } from './usePersistentState';
@@ -44,6 +46,14 @@ export default function App() {
   // Audio & Display
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [scanlinesEnabled, setScanlinesEnabled] = useState<boolean>(false);
+  // 遊戲說明：第一次進入時自動打開一次
+  const [guideOpen, setGuideOpen] = useState<boolean>(() => {
+    try { return localStorage.getItem('hourglass-nexus:guideSeen') !== '1'; } catch { return false; }
+  });
+  const closeGuide = () => {
+    setGuideOpen(false);
+    try { localStorage.setItem('hourglass-nexus:guideSeen', '1'); } catch { /* ignore */ }
+  };
 
   // Causality Flags
   const causalityFlags: Record<string, boolean> = causalityEvents.reduce((acc, evt) => {
@@ -59,14 +69,11 @@ export default function App() {
     damageReduction: !!causalityFlags['royal_treasury_seal'],
   };
 
-  // Sync background music on tab or era change
+  // 背景音樂：作者原創 mp3。主題曲為主；在「五大時代地圖」或戰鬥中換成當下時代的音樂（可在 🎵 選單切換播放方式）
   useEffect(() => {
-    if (isBattleActive) {
-      soundManager.playEraBgm('battle');
-    } else {
-      const eraTheme = ERAS_DATA[currentEra].themeMusicType;
-      soundManager.playEraBgm(eraTheme);
-    }
+    soundManager.stopBgm(); // 不再使用舊的合成器背景旋律
+    const scene = activeTab === 'era_map' || activeTab === 'battle' || isBattleActive ? 'era' : 'theme';
+    musicPlayer.setContext(currentEra, scene);
   }, [currentEra, isBattleActive, activeTab]);
 
   // Complete a causality butterfly event
@@ -378,9 +385,11 @@ export default function App() {
           const nextMute = !isMuted;
           setIsMuted(nextMute);
           soundManager.setMuted(nextMute);
+          musicPlayer.setAllMuted(nextMute);
         }}
         scanlinesEnabled={scanlinesEnabled}
         onToggleScanlines={() => setScanlinesEnabled(!scanlinesEnabled)}
+        onOpenGuide={() => setGuideOpen(true)}
         onResetGame={() => {
           if (!window.confirm('確定要重新開始嗎？隊伍、道具、時代與劇情進度都會清除。')) return;
           clearSavesWithPrefix('hourglass-nexus-save-v1:');
@@ -524,6 +533,8 @@ export default function App() {
           />
         )}
       </main>
+
+      <GuideModal open={guideOpen} onClose={closeGuide} />
 
       {/* Quiet Footer */}
       <footer className="w-full border-t border-blue-950/80 bg-slate-950 px-6 py-4 mt-auto">

@@ -1,5 +1,5 @@
 import { EraId, EraInfo } from '../types/game';
-import imgPrehistoric from '../assets/images/era_prehistoric_1790569358106.jpg';
+import imgPrehistoric from '../assets/images/era_prehistoric_1790569358106.webp';
 import imgMedieval from '../assets/images/era_medieval.svg';
 import imgSteamFair from '../assets/images/era_steam_fair.svg';
 import imgWasteland from '../assets/images/era_rust_wasteland.svg';

@@ -8,6 +8,26 @@
 
 import type { EraId } from '../types/game';
 
+// 手機（特別是 iPhone／iPad 的 Safari）只有在手指「放開」時才算玩家同意出聲，
+// 只聽 pointerdown（手指剛按下）會一直被拒絕，所以改成同時聽放開、點擊和按鍵。
+const GESTURE_EVENTS = ['pointerup', 'touchend', 'click', 'keydown'] as const;
+function onNextGesture(fn: () => void) {
+  const handler = () => {
+    GESTURE_EVENTS.forEach((ev) => window.removeEventListener(ev, handler, true));
+    fn();
+  };
+  GESTURE_EVENTS.forEach((ev) => window.addEventListener(ev, handler, true));
+}
+// iPhone 側邊的靜音開關會讓 Web Audio 沒有聲音；宣告這是「播放音樂」，靜音開關打開時也照常播放（Safari 16.4 起支援）
+function preferPlaybackSession() {
+  try {
+    const s = (navigator as unknown as { audioSession?: { type: string } }).audioSession;
+    if (s) s.type = 'playback';
+  } catch {
+    /* 不支援就略過 */
+  }
+}
+
 export type MusicMode = 'auto' | 'theme' | 'era' | 'off';
 export type MusicScene = 'theme' | 'era';
 
@@ -73,15 +93,12 @@ class MusicPlayer {
 
   constructor() {
     if (typeof window === 'undefined') return;
-    const unlock = () => {
+    preferPlaybackSession();
+    onNextGesture(() => {
       if (this.unlocked) return;
       this.unlocked = true;
-      window.removeEventListener('pointerdown', unlock, true);
-      window.removeEventListener('keydown', unlock, true);
       this.sync();
-    };
-    window.addEventListener('pointerdown', unlock, true);
-    window.addEventListener('keydown', unlock, true);
+    });
     document.addEventListener('visibilitychange', () => {
       if (!this.audio) return;
       if (document.hidden) {
@@ -191,12 +208,10 @@ class MusicPlayer {
         () => {
           // 瀏覽器仍不允許播放：等下一次點擊再試
           this.unlocked = false;
-          const retry = () => {
-            window.removeEventListener('pointerdown', retry, true);
+          onNextGesture(() => {
             this.unlocked = true;
             this.sync();
-          };
-          window.addEventListener('pointerdown', retry, true);
+          });
         },
       );
     };

@@ -21,23 +21,24 @@ import { PartyScreen } from './components/PartyScreen';
 import { StoryDialogModal } from './components/StoryDialogModal';
 
 import { Sparkles, Compass, Swords, ShieldCheck, Heart, AlertCircle, RefreshCw } from 'lucide-react';
+import { usePersistentState, clearSavesWithPrefix } from './usePersistentState';
 
 export default function App() {
   // Game Core States
-  const [currentEra, setCurrentEra] = useState<EraId>('AD_1000');
+  const [currentEra, setCurrentEra] = usePersistentState<EraId>('hourglass-nexus-save-v1:currentEra', 'AD_1000');
   const [activeTab, setActiveTab] = useState<ActiveTab>('story'); // Start on story/prologue to match user prompt!
-  const [characters, setCharacters] = useState<Character[]>(INITIAL_CHARACTERS);
-  const [activePartyIds, setActivePartyIds] = useState<string[]>(['cross', 'lucca', 'marle']);
-  const [inventory, setInventory] = useState<InventoryItem[]>(INITIAL_ITEMS);
-  const [causalityEvents, setCausalityEvents] = useState<CausalityEvent[]>(INITIAL_CAUSALITY_EVENTS);
-  const [endings, setEndings] = useState<GameEnding[]>(GAME_ENDINGS);
+  const [characters, setCharacters] = usePersistentState<Character[]>('hourglass-nexus-save-v1:characters', INITIAL_CHARACTERS);
+  const [activePartyIds, setActivePartyIds] = usePersistentState<string[]>('hourglass-nexus-save-v1:activePartyIds', ['cross', 'lucca', 'marle']);
+  const [inventory, setInventory] = usePersistentState<InventoryItem[]>('hourglass-nexus-save-v1:inventory', INITIAL_ITEMS);
+  const [causalityEvents, setCausalityEvents] = usePersistentState<CausalityEvent[]>('hourglass-nexus-save-v1:causalityEvents', INITIAL_CAUSALITY_EVENTS);
+  const [endings, setEndings] = usePersistentState<GameEnding[]>('hourglass-nexus-save-v1:endings', GAME_ENDINGS);
 
   // Combat States
   const [isBattleActive, setIsBattleActive] = useState<boolean>(false);
   const [currentEnemy, setCurrentEnemy] = useState<Enemy | null>(null);
 
   // Story / Narrative States
-  const [currentStoryStepId, setCurrentStoryStepId] = useState<string>('prologue');
+  const [currentStoryStepId, setCurrentStoryStepId] = usePersistentState<string>('hourglass-nexus-save-v1:currentStoryStepId', 'prologue');
   const [storyNotification, setStoryNotification] = useState<string | null>(null);
 
   // Audio & Display
@@ -380,6 +381,11 @@ export default function App() {
         }}
         scanlinesEnabled={scanlinesEnabled}
         onToggleScanlines={() => setScanlinesEnabled(!scanlinesEnabled)}
+        onResetGame={() => {
+          if (!window.confirm('確定要重新開始嗎？隊伍、道具、時代與劇情進度都會清除。')) return;
+          clearSavesWithPrefix('hourglass-nexus-save-v1:');
+          window.location.reload();
+        }}
       />
 
       {/* Story / Causal Notification Banner */}

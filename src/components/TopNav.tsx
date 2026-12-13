@@ -1,5 +1,5 @@
 import React from 'react';
-import { Volume2, VolumeX, Monitor, Sparkles } from 'lucide-react';
+import { Volume2, VolumeX, Monitor, Sparkles, RotateCcw } from 'lucide-react';
 import { soundManager } from '../audio/soundManager';
 
 export type ActiveTab = 'era_map' | 'battle' | 'causality' | 'party' | 'story';
@@ -12,6 +12,7 @@ interface TopNavProps {
   onToggleMute: () => void;
   scanlinesEnabled: boolean;
   onToggleScanlines: () => void;
+  onResetGame?: () => void;
 }
 
 export const TopNav: React.FC<TopNavProps> = ({
@@ -22,6 +23,7 @@ export const TopNav: React.FC<TopNavProps> = ({
   onToggleMute,
   scanlinesEnabled,
   onToggleScanlines,
+  onResetGame,
 }) => {
   const handleNav = (tab: ActiveTab) => {
     soundManager.playCursor();
@@ -92,6 +94,15 @@ export const TopNav: React.FC<TopNavProps> = ({
 
       {/* Zone 3: 1-2 primary actions */}
       <div className="flex items-center gap-2">
+        {onResetGame && (
+          <button
+            onClick={onResetGame}
+            title="重新開始（清除存檔）"
+            className="p-2 rounded border text-xs transition-all flex items-center gap-1 bg-slate-900 border-slate-700 text-slate-400 hover:text-white"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </button>
+        )}
         <button
           onClick={onToggleScanlines}
           title={scanlinesEnabled ? '關閉 CRT 復古掃描線' : '開啟 CRT 復古掃描線'}

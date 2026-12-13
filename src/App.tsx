@@ -9,7 +9,8 @@ import { INITIAL_CHARACTERS } from './data/characters';
 import { INITIAL_ITEMS } from './data/items';
 import { ALL_ENEMIES } from './data/enemies';
 import { ERAS_DATA } from './data/eras';
-import { INITIAL_CAUSALITY_EVENTS, GAME_ENDINGS } from './data/butterflyMatrix';
+import { INITIAL_CAUSALITY_EVENTS, GAME_ENDINGS, REUNION_CAUSALITY_NEEDED } from './data/butterflyMatrix';
+import { readSave } from './saveGame';
 import { STORY_SCENARIOS } from './data/storyScenarios';
 import { musicPlayer } from './audio/musicPlayer';
 import { soundManager } from './audio/soundManager';
@@ -33,7 +34,17 @@ export default function App() {
   const [activePartyIds, setActivePartyIds] = usePersistentState<string[]>('hourglass-nexus-save-v1:activePartyIds', ['cross', 'lucca', 'marle']);
   const [inventory, setInventory] = usePersistentState<InventoryItem[]>('hourglass-nexus-save-v1:inventory', INITIAL_ITEMS);
   const [causalityEvents, setCausalityEvents] = usePersistentState<CausalityEvent[]>('hourglass-nexus-save-v1:causalityEvents', INITIAL_CAUSALITY_EVENTS);
-  const [endings, setEndings] = usePersistentState<GameEnding[]>('hourglass-nexus-save-v1:endings', GAME_ENDINGS);
+  // 結局畫卷放在另一個存檔鍵：按「重新開始」不會清掉已達成的結局，才能一輪一輪收集
+  const [endings, setEndings] = usePersistentState<GameEnding[]>(
+    'hourglass-nexus-records:endings',
+    () => readSave<{ v: GameEnding[] }>('hourglass-nexus-save-v1:endings')?.v ?? GAME_ENDINGS
+  );
+  // 打贏過至少一場戰鬥的夥伴（結局四條件）。舊存檔用「等級比初始高」推算。
+  const [veterans, setVeterans] = usePersistentState<string[]>('hourglass-nexus-save-v1:veterans', () =>
+    characters
+      .filter((c) => c.level > (INITIAL_CHARACTERS.find((i) => i.id === c.id)?.level ?? 1))
+      .map((c) => c.id)
+  );
 
   // Combat States
   const [isBattleActive, setIsBattleActive] = useState<boolean>(false);
@@ -112,6 +123,8 @@ export default function App() {
     setIsBattleActive(false);
     setCurrentEnemy(null);
 
+    setVeterans((prev) => Array.from(new Set([...prev, ...activePartyIds])));
+
     // Give EXP & potential level up
     setCharacters((prev) =>
       prev.map((c) => {
@@ -146,19 +159,17 @@ export default function App() {
       triggerCausalityEvent('repair_generator');
       setStoryNotification('🏆 奪回工廠主機，重啟超導反應爐！時砂之庭能量充盈，每回合自動回復 MP！');
     } else if (enemyId === 'omega_core') {
-      // Unlock Ending
-      setEndings((ePrev) =>
-        ePrev.map((e) => {
-          if (causalityFlags['seed_planted'] && causalityFlags['repair_generator']) {
-            if (e.id === 'ending_paradise') return { ...e, unlocked: true };
-          } else {
-            if (e.id === 'ending_guardian') return { ...e, unlocked: true };
-          }
-          return e;
-        })
-      );
-      setStoryNotification('🌟 【歷史救贖】噬時虛核消散！拯救全宇宙的時間線，達成歷史終局！');
-      setCurrentStoryStepId('omega_victory');
+      // 結局判定：一／二擇一，四可同時達成（優先播放結局四）
+      const allVeterans = Array.from(new Set([...veterans, ...activePartyIds]));
+      const paradise = !!(causalityFlags['seed_planted'] && causalityFlags['repair_generator']);
+      const reunion =
+        characters.every((c) => allVeterans.includes(c.id)) &&
+        causalityEvents.filter((e) => e.isCompleted).length >= REUNION_CAUSALITY_NEEDED;
+      const unlockIds = [paradise ? 'ending_paradise' : 'ending_guardian', ...(reunion ? ['ending_reunion'] : [])];
+      setEndings((ePrev) => ePrev.map((e) => (unlockIds.includes(e.id) ? { ...e, unlocked: true } : e)));
+      const names = unlockIds.map((id) => GAME_ENDINGS.find((g) => g.id === id)?.title.split('：')[0]).join('、');
+      setStoryNotification(`🌟 噬時虛核消散！時間線得救了——達成${names}！`);
+      setCurrentStoryStepId(reunion ? 'ending_reunion_scene' : paradise ? 'ending_paradise_scene' : 'ending_guardian_scene');
       setActiveTab('story');
       return;
     }
@@ -168,6 +179,7 @@ export default function App() {
 
   // Handle Defeat
   const handleDefeat = () => {
+    const lostToOmega = currentEnemy?.id === 'omega_core';
     setIsBattleActive(false);
     setCurrentEnemy(null);
     // Revive party with 50% HP
@@ -179,6 +191,14 @@ export default function App() {
         atb: 20,
       }))
     );
+    // 結局三：還沒打倒熔岩霸龍就敗給噬時虛核
+    if (lostToOmega && !causalityFlags['tame_tyrano']) {
+      setEndings((ePrev) => ePrev.map((e) => (e.id === 'ending_dino_empire' ? { ...e, unlocked: true } : e)));
+      setStoryNotification('🦖 達成結局三：巨獸統治的大地。隊伍在星燈旁甦醒，歷史還能改寫！');
+      setCurrentStoryStepId('ending_dino_scene');
+      setActiveTab('story');
+      return;
+    }
     setStoryNotification('💀 隊伍在時間震盪中甦醒，生命值已在時空餘波中微弱復原。');
     setActiveTab('era_map');
   };
@@ -391,7 +411,7 @@ export default function App() {
         onToggleScanlines={() => setScanlinesEnabled(!scanlinesEnabled)}
         onOpenGuide={() => setGuideOpen(true)}
         onResetGame={() => {
-          if (!window.confirm('確定要重新開始嗎？隊伍、道具、時代與劇情進度都會清除。')) return;
+          if (!window.confirm('確定要重新開始嗎？隊伍、道具、時代與劇情進度都會清除（已達成的結局畫卷會保留）。')) return;
           clearSavesWithPrefix('hourglass-nexus-save-v1:');
           window.location.reload();
         }}
@@ -516,7 +536,12 @@ export default function App() {
         {activeTab === 'causality' && (
           <CausalityMatrixScreen
             events={causalityEvents}
-            endings={endings}
+            endings={GAME_ENDINGS.map((g) => ({ ...g, unlocked: !!endings.find((e) => e.id === g.id)?.unlocked }))}
+            endingProgress={{
+              ending_reunion: `目前進度：夥伴 ${characters.filter((c) => veterans.includes(c.id)).length}/${characters.length} 人打贏過戰鬥｜因果 ${causalityEvents.filter((e) => e.isCompleted).length}/5 項（需 ${REUNION_CAUSALITY_NEEDED} 項）`,
+              ending_paradise: `目前進度：世界樹之種 ${causalityFlags['seed_planted'] ? '✓' : '✗'}｜深層地熱逆向超導 ${causalityFlags['repair_generator'] ? '✓' : '✗'}`,
+              ending_dino_empire: causalityFlags['tame_tyrano'] ? '這一輪已打倒熔岩霸龍；想看這個結局，可按右上角 ↺ 重新開始一輪（已達成的結局會保留）' : '目前進度：熔岩霸龍尚未被打倒，條件可達成',
+            }}
             onNavigateEra={(eraId) => {
               setCurrentEra(eraId);
               setActiveTab('era_map');

@@ -57,7 +57,7 @@ export const GAME_ENDINGS: GameEnding[] = [
   {
     id: 'ending_paradise',
     title: '結局一：翠蔭綠洲與新世紀拂曉',
-    condition: '種下世界樹種子 + 修復地熱發電機 + 擊敗噬時虛核',
+    condition: '完成「世界樹之種」＋「深層地熱逆向超導」，再擊敗噬時虛核',
     description: '歷史被徹底洗滌，荒蕪的未來轉化為森林綠洲，百年祭的慶典鐘聲響徹整個星球，凱恩與夥伴們乘坐時光機穿梭在美麗的世界各處。',
     unlocked: false,
     tag: '真・完美結局',
@@ -65,7 +65,7 @@ export const GAME_ENDINGS: GameEnding[] = [
   {
     id: 'ending_guardian',
     title: '結局二：時砂之庭的永恆守望者',
-    condition: '未改變未來廢土，直接於時砂之庭擊敗噬時虛核',
+    condition: '沒有同時完成「世界樹之種」與「深層地熱逆向超導」，就擊敗噬時虛核',
     description: '雖然終焉被阻止，但滿目瘡痍的未來仍未復原。凱恩選擇留在無垠的時砂之庭，與孤獨的星燈為伴，永遠守護著時空的平穩。',
     unlocked: false,
     tag: '孤高守望結局',
@@ -73,7 +73,7 @@ export const GAME_ENDINGS: GameEnding[] = [
   {
     id: 'ending_dino_empire',
     title: '結局三：巨獸統治的大地',
-    condition: '在原始時代未擊敗暴龍且敗給噬時虛核',
+    condition: '還沒打倒原始時代的熔岩霸龍（「龍騎士傳說」未發生），就挑戰噬時虛核並全軍覆沒（撤退不算）',
     description: '熔岩霸龍未被馴服，赤石部族被迫離開故土，艾斯塔王國延遲了數百年才建立，歷史走上了另一條荒野之路……',
     unlocked: false,
     tag: '奇異歷史結局',
@@ -81,9 +81,12 @@ export const GAME_ENDINGS: GameEnding[] = [
   {
     id: 'ending_reunion',
     title: '結局四：穿梭星空的重逢',
-    condition: '解救瑟琳與夥伴全員集齊並完成因果矩陣 80% 以上',
+    condition: '六位夥伴每人都至少打贏過一場戰鬥，且五項因果完成至少四項（80%），再擊敗噬時虛核',
     description: '薇洛的傳送門被升級為永久星界門扉，艾斯塔百年祭盛典上，各個時代的朋友們齊聚一堂，共飲萬國之酒。',
     unlocked: false,
     tag: '溫馨大團圓結局',
   },
 ];
+
+/** 結局四需要的因果數量（五項中至少四項，即 80%） */
+export const REUNION_CAUSALITY_NEEDED = 4;

@@ -7,6 +7,8 @@ import { GitBranch, Sparkles, CheckCircle2, Circle, Trophy, ArrowRight, ShieldCh
 interface CausalityMatrixScreenProps {
   events: CausalityEvent[];
   endings: GameEnding[];
+  /** 尚未解鎖的結局顯示目前進度 */
+  endingProgress?: Record<string, string>;
   onTriggerEvent?: (eventId: string) => void;
   onNavigateEra: (eraId: EraId) => void;
 }
@@ -14,6 +16,7 @@ interface CausalityMatrixScreenProps {
 export const CausalityMatrixScreen: React.FC<CausalityMatrixScreenProps> = ({
   events,
   endings,
+  endingProgress,
   onNavigateEra,
 }) => {
   const completedCount = events.filter((e) => e.isCompleted).length;
@@ -201,6 +204,9 @@ export const CausalityMatrixScreen: React.FC<CausalityMatrixScreenProps> = ({
                 <div className="text-[11px] font-mono text-slate-400 mt-1">
                   解鎖條件: {ending.condition}
                 </div>
+                {!ending.unlocked && endingProgress?.[ending.id] && (
+                  <div className="text-[11px] text-sky-300 mt-1">{endingProgress[ending.id]}</div>
+                )}
                 <p className="text-xs text-slate-300 mt-2 leading-relaxed">{ending.description}</p>
               </div>
             </div>

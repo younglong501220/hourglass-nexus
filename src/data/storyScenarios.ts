@@ -339,4 +339,85 @@ export const STORY_SCENARIOS: Record<string, StoryStep> = {
       },
     ],
   },
+  ending_paradise_scene: {
+    id: 'ending_paradise_scene',
+    era: 'AD_2300',
+    speaker: '結局一',
+    title: '翠蔭綠洲與新世紀拂曉',
+    dialogue: `噬時虛核碎成星塵的那一刻，三萬年前埋下的那顆種子，終於在時間的另一端長成了參天巨樹。
+
+穹頂外不再下著酸雨。地熱中樞送出的暖流沿著樹根流遍整片大地，廢土上冒出第一片青草，倖存者們走出穹頂，第一次看見真正的天空。
+
+艾斯塔百年祭的鐘聲越過四百年傳到這裡。凱恩和夥伴們登上薇洛改良的時光船，決定把每一個被拯救的時代，都親眼再看一次。`,
+    choices: [
+      {
+        text: '回到時砂之庭（可前往「因果蝴蝶矩陣」查看結局畫卷）',
+        consequenceText: '結局一已記錄在結局畫卷中。',
+        nextStepId: 'arrive_end_of_time',
+      },
+    ],
+  },
+
+  ending_guardian_scene: {
+    id: 'ending_guardian_scene',
+    era: 'END_OF_TIME',
+    speaker: '結局二',
+    title: '時砂之庭的永恆守望者',
+    dialogue: `噬時虛核消散了，時間重新開始流動——可是遠方的未來，依舊是一片灰色的廢土。
+
+「總得有人留下來，看著這條時間線別再被啃食。」凱恩把劍插進白沙，在星燈旁坐了下來。薇洛想說些什麼，最後只是把自己的護目鏡留在他身邊。
+
+（提示：回到過去種下「世界樹之種」、修復「深層地熱超導中樞」，未來就會有不一樣的結局。）`,
+    choices: [
+      {
+        text: '回到時砂之庭（可前往「因果蝴蝶矩陣」查看結局畫卷）',
+        consequenceText: '結局二已記錄在結局畫卷中。',
+        nextStepId: 'arrive_end_of_time',
+      },
+    ],
+  },
+
+  ending_dino_scene: {
+    id: 'ending_dino_scene',
+    era: 'BC_65M',
+    speaker: '結局三',
+    title: '巨獸統治的大地',
+    dialogue: `虛核的黑潮吞沒了隊伍。在意識消失前，凱恩看見歷史正被改寫——
+
+熔岩霸龍從來沒有被馴服。牠的子孫佔據了整片大陸，赤石部族被迫離開故土，向冰原遷徙。沒有龍騎士守護的艾斯塔王國，晚了好幾百年才建立……
+
+一陣熟悉的沙漏聲把隊伍拉回現實。星燈的光照著你們：這只是其中一條可能的歷史，還有機會改寫它。`,
+    choices: [
+      {
+        text: '回到原始時代，挑戰熔岩霸龍改寫歷史',
+        consequenceText: '星門環轉動，你們回到了三萬年前的火山大地。',
+        teleportEra: 'BC_65M',
+        nextStepId: 'prologue',
+      },
+      {
+        text: '回到時砂之庭，重整隊伍再戰',
+        consequenceText: '結局三已記錄在結局畫卷中。',
+        nextStepId: 'arrive_end_of_time',
+      },
+    ],
+  },
+
+  ending_reunion_scene: {
+    id: 'ending_reunion_scene',
+    era: 'AD_1000',
+    speaker: '結局四',
+    title: '穿梭星空的重逢',
+    dialogue: `一年後的百年蒸汽祭，薇洛的星門展台上多了一座永不熄滅的星界門扉。
+
+烈娜帶著赤石部族的烤肉第一個衝出門來；瑟琳穿著禮服、跟在中世紀的龍騎士後面；齒輪從綠洲帶來一籃從沒見過的水果；就連一向獨來獨往的夜梟，也靠在酒館門口，難得地舉起了杯子。
+
+六個人、五個時代，在同一片煙火底下乾杯。凱恩終於明白，他們一路拯救的，從來不只是時間。`,
+    choices: [
+      {
+        text: '回到時砂之庭（可前往「因果蝴蝶矩陣」查看結局畫卷）',
+        consequenceText: '結局四已記錄在結局畫卷中。',
+        nextStepId: 'arrive_end_of_time',
+      },
+    ],
+  },
 };
